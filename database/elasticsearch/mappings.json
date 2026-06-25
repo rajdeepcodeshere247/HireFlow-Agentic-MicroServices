@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "resume_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "stop", "snowball"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "candidateId": { "type": "keyword" },
+      "fullName": { "type": "text" },
+      "resumeText": {
+        "type": "text",
+        "analyzer": "resume_analyzer"
+      },
+      "experienceYears": { "type": "integer" },
+      "skills": { "type": "keyword" },
+      "roles": { "type": "text" },
+      "parsedDate": { "type": "date" }
+    }
+  }
+}

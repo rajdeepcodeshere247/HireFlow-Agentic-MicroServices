@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    app: hireflow
+    service: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      service: backend
+  template:
+    metadata:
+      labels:
+        app: hireflow
+        service: backend
+    spec:
+      containers:
+        - name: backend
+          image: hireflow/backend:latest
+          ports:
+            - containerPort: 7070
+          env:
+            - name: BACKEND_PORT
+              value: "7070"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: hireflow-secrets
+                  key: database-url
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: hireflow-secrets
+                  key: gemini-api-key
+            - name: ATS_SCORING_URL
+              value: "http://ats-scoring-svc:8101"
+            - name: MOCK_INTERVIEW_URL
+              value: "http://mock-interview-svc:8110"
+            - name: JOB_RECOMMENDER_URL
+              value: "http://job-recommender-svc:8120"
+            - name: FRONTEND_ORIGIN
+              value: "*"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 7070
+            initialDelaySeconds: 10
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+spec:
+  selector:
+    service: backend
+  ports:
+    - port: 7070
+      targetPort: 7070
+  type: ClusterIP

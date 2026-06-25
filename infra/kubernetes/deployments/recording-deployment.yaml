@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hireflow-recording
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hireflow-recording
+  template:
+    metadata:
+      labels:
+        app: hireflow-recording
+    spec:
+      containers:
+        - name: recording
+          image: your-dockerhub/hireflow-recording:latest
+          ports:
+            - containerPort: 4006
+          envFrom:
+            - configMapRef:
+                name: hireflow-config
+            - secretRef:
+                name: hireflow-secrets

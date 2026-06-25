@@ -1,0 +1,20 @@
+// Neo4j Cypher Queries for Candidate Network Analysis and Interviewer Allocation
+
+// 1. Create constraints for network vertices
+CREATE CONSTRAINT FOR (c:Candidate) REQUIRE c.id IS UNIQUE;
+CREATE CONSTRAINT FOR (s:Skill) REQUIRE s.name IS UNIQUE;
+
+// 2. Query to find interviewers with experience in the candidate's exact background companies
+MATCH (c:Candidate {id: $candidateId})-[r:WORKED_AT]->(company:Company)
+MATCH (i:Interviewer)-[:WORKED_AT]->(company)
+MATCH (i)-[:EXPERT_IN]->(s:Skill)
+WHERE s.name IN c.skills
+RETURN i.name AS interviewerName, i.email AS email, count(company) AS overlappingCompanies
+ORDER BY overlappingCompanies DESC
+LIMIT 5;
+
+// 3. Recommended paths: skills gap recommendation engine
+MATCH (c:Candidate {id: $candidateId})-[:APPLIED_TO]->(j:Job)
+MATCH (j)-[:REQUIRES]->(req:Skill)
+WHERE NOT (c)-[:HAS_SKILL]->(req)
+RETURN req.name AS missingSkill, req.difficulty AS difficulty;

@@ -1,0 +1,30 @@
+{
+  "classes": [
+    {
+      "class": "ResumeChunk",
+      "description": "Granular text chunks extracted from candidate resumes",
+      "vectorizer": "text2vec-contextionary",
+      "vectorIndexConfig": {
+        "distance": "cosine"
+      },
+      "properties": [
+        {
+          "name": "text",
+          "dataType": ["text"],
+          "description": "Raw context text of the chunk",
+          "tokenization": "word"
+        },
+        {
+          "name": "candidateId",
+          "dataType": ["string"],
+          "description": "Unique UUID of the candidate"
+        },
+        {
+          "name": "skillsMentioned",
+          "dataType": ["string[]"],
+          "description": "Specific skills parsed in this text block"
+        }
+      ]
+    }
+  ]
+}

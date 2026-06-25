@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package hireflow.interview.v1;
+
+option go_package = "github.com/hireflow/interview/v1;interviewv1";
+option java_multiple_files = true;
+option java_package = "com.hireflow.interview.v1";
+
+service InterviewCoordinator {
+  rpc StreamLiveMetrics(stream MetricRequest) returns (stream MetricResponse);
+  rpc GenerateCodingQuestions(QuestionRequest) returns (QuestionResponse);
+}
+
+message MetricRequest {
+  string session_id = 1;
+  string user_id = 2;
+  double timestamp = 3;
+  bytes speech_chunk = 4;
+}
+
+message MetricResponse {
+  string session_id = 1;
+  double sentiment_score = 2;
+  double pacing_wpm = 3;
+  repeated string keywords_detected = 4;
+}
+
+message QuestionRequest {
+  string session_id = 1;
+  string role_title = 2;
+  repeated string required_skills = 3;
+}
+
+message QuestionResponse {
+  string question_id = 1;
+  string title = 2;
+  string prompt = 3;
+  string starter_code = 4;
+  string test_cases_json = 5;
+}

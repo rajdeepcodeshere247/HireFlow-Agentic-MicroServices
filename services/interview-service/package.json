@@ -1,0 +1,16 @@
+{
+  "name": "@hireflow/interview-service",
+  "private": true,
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "express": "4.22.1",
+    "helmet": "7.1.0",
+    "morgan": "1.10.1"
+  }
+}

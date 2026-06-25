@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restrict-db-access
+  namespace: hireflow-prod
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres-database
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: backend-bff
+        - podSelector:
+            matchLabels:
+              app: interview-service
+      ports:
+        - protocol: TCP
+          port: 5432

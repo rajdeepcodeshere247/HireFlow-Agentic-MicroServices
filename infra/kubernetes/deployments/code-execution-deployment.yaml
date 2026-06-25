@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hireflow-code-execution
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hireflow-code-execution
+  template:
+    metadata:
+      labels:
+        app: hireflow-code-execution
+    spec:
+      containers:
+        - name: code-execution
+          image: your-dockerhub/hireflow-code-execution:latest
+          ports:
+            - containerPort: 4004
+          envFrom:
+            - configMapRef:
+                name: hireflow-config
+            - secretRef:
+                name: hireflow-secrets

@@ -1,0 +1,35 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: hireflow-gateway-routes
+  namespace: hireflow-prod
+spec:
+  hosts:
+    - "hireflow.production.internal"
+  gateways:
+    - hireflow-gateway
+  http:
+    - match:
+        - uri:
+            prefix: /api/auth
+      route:
+        - destination:
+            host: auth-service.hireflow-prod.svc.cluster.local
+            port:
+              number: 4001
+    - match:
+        - uri:
+            prefix: /api/ats
+      route:
+        - destination:
+            host: ats-scoring.hireflow-prod.svc.cluster.local
+            port:
+              number: 8101
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: frontend.hireflow-prod.svc.cluster.local
+            port:
+              number: 3000

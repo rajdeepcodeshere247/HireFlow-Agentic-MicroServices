@@ -1,0 +1,26 @@
+[
+  {
+    "id": "resume-writing-001",
+    "source": "knowledge-base",
+    "title": "Resume Bullet Best Practices",
+    "text": "Strong resume bullets start with action verbs, quantify impact, mention scope, and align directly to the target role and hiring stage."
+  },
+  {
+    "id": "interview-feedback-002",
+    "source": "knowledge-base",
+    "title": "Interview Feedback Rubric",
+    "text": "Structured interview feedback should cover communication, technical depth, problem solving, role fit, and recommendation with concise evidence."
+  },
+  {
+    "id": "hiring-ops-003",
+    "source": "knowledge-base",
+    "title": "Hiring Funnel Operations",
+    "text": "Healthy hiring funnels balance candidate quality, response time, interview throughput, and recruiter capacity while keeping feedback loops short."
+  },
+  {
+    "id": "devops-004",
+    "source": "knowledge-base",
+    "title": "Platform Reliability",
+    "text": "Microservice platforms should expose health checks, structured logging, environment-specific configuration, and reproducible deployment workflows."
+  }
+]

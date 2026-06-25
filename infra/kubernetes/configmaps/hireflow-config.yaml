@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hireflow-config
+data:
+  NODE_ENV: production
+  API_GATEWAY_PORT: "8080"

@@ -1,0 +1,146 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ats-scoring
+  labels:
+    app: hireflow
+    service: ats-scoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: ats-scoring
+  template:
+    metadata:
+      labels:
+        app: hireflow
+        service: ats-scoring
+    spec:
+      containers:
+        - name: ats-scoring
+          image: hireflow/ats-scoring:latest
+          ports:
+            - containerPort: 8101
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8101
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ats-scoring-svc
+spec:
+  selector:
+    service: ats-scoring
+  ports:
+    - port: 8101
+      targetPort: 8101
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-interview
+  labels:
+    app: hireflow
+    service: mock-interview
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: mock-interview
+  template:
+    metadata:
+      labels:
+        app: hireflow
+        service: mock-interview
+    spec:
+      containers:
+        - name: mock-interview
+          image: hireflow/mock-interview:latest
+          ports:
+            - containerPort: 8110
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8110
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-interview-svc
+spec:
+  selector:
+    service: mock-interview
+  ports:
+    - port: 8110
+      targetPort: 8110
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-recommender
+  labels:
+    app: hireflow
+    service: job-recommender
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: job-recommender
+  template:
+    metadata:
+      labels:
+        app: hireflow
+        service: job-recommender
+    spec:
+      containers:
+        - name: job-recommender
+          image: hireflow/job-recommender:latest
+          ports:
+            - containerPort: 8120
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8120
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: job-recommender-svc
+spec:
+  selector:
+    service: job-recommender
+  ports:
+    - port: 8120
+      targetPort: 8120
+  type: ClusterIP

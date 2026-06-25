@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hireflow-interview
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hireflow-interview
+  template:
+    metadata:
+      labels:
+        app: hireflow-interview
+    spec:
+      containers:
+        - name: interview
+          image: your-dockerhub/hireflow-interview:latest
+          ports:
+            - containerPort: 4003
+          envFrom:
+            - configMapRef:
+                name: hireflow-config
+            - secretRef:
+                name: hireflow-secrets

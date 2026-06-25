@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hireflow-code-execution-svc
+spec:
+  selector:
+    app: hireflow-code-execution
+  ports:
+    - protocol: TCP
+      port: 4004
+      targetPort: 4004
+  type: ClusterIP

@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "cand-1",
+      "email": "candidate@hireflow.dev",
+      "name": "Avery Johnson",
+      "role": "CANDIDATE",
+      "targetRole": "Product Designer"
+    },
+    {
+      "id": "int-1",
+      "email": "interviewer@hireflow.dev",
+      "name": "Noah Patel",
+      "role": "INTERVIEWER"
+    }
+  ],
+  "interviews": [
+    {
+      "id": "interview-1",
+      "candidateId": "cand-1",
+      "interviewerId": "int-1",
+      "scheduledAt": "2026-04-20T10:00:00.000Z",
+      "status": "Final round",
+      "roomId": "seed-room-1"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Product Designer",
+      "department": "Product",
+      "description": "Design user experiences for hiring workflows.",
+      "requiredSkills": ["Design systems", "Figma", "Accessibility", "Collaboration"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "hireflow",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "db:generate": "npm --workspace @hireflow/backend run prisma:generate",
+    "db:push": "npm --workspace @hireflow/backend run prisma:push",
+    "db:seed": "npm --workspace @hireflow/backend run seed",
+    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed",
+    "lint": "echo 'Workspace linting can be added per service'",
+    "test": "echo 'Run workspace-level service checks from the verification docs'"
+  }
+}

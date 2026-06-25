@@ -1,0 +1,424 @@
+version: '3.9'
+
+services:
+  # ==================== FRONTEND ====================
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.frontend
+    container_name: hireflow-frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:8080
+      - NODE_ENV=development
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  # ==================== API GATEWAY ====================
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: apps/gateway
+    container_name: hireflow-gateway
+    ports:
+      - '8080:8080'
+    environment:
+      - API_GATEWAY_PORT=8080
+      - BACKEND_API_URL=http://backend:7070
+      - AUTH_SERVICE_URL=http://auth-service:4001
+      - USER_SERVICE_URL=http://user-service:4002
+      - INTERVIEW_SERVICE_URL=http://interview-service:4003
+      - CODE_EXECUTION_SERVICE_URL=http://code-execution-service:4004
+      - NOTIFICATION_SERVICE_URL=http://notification-service:4005
+      - RECORDING_SERVICE_URL=http://recording-service:4006
+      - NODE_ENV=development
+    depends_on:
+      backend:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      interview-service:
+        condition: service_healthy
+      code-execution-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      recording-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  # ==================== BACKEND (BFF) ====================
+  backend:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: backend
+    container_name: hireflow-backend
+    ports:
+      - '7070:7070'
+    environment:
+      - BACKEND_PORT=7070
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+      - REDIS_URL=redis://redis:6379
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - JWT_SECRET=${JWT_SECRET:-hireflow-dev-secret}
+      - ATS_SCORING_URL=http://ats-scoring:8101
+      - MOCK_INTERVIEW_URL=http://mock-interview:8110
+      - JOB_RECOMMENDER_URL=http://job-recommender:8120
+      - RAG_ENGINE_URL=http://rag-engine:8130
+      - VECTOR_DB_URL=http://vector-db-hub:8140
+      - AI_ORCHESTRATOR_URL=http://hireflow-ai-orchestrator:8200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ats-scoring:
+        condition: service_started
+      mock-interview:
+        condition: service_started
+      job-recommender:
+        condition: service_started
+      rag-engine:
+        condition: service_started
+      vector-db-hub:
+        condition: service_started
+      hireflow-ai-orchestrator:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7070/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+    command: >
+      sh -c "npm run prisma:push &&
+      npm run seed &&
+      npm run dev"
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  # ==================== MICROSERVICES ====================
+  auth-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/auth-service
+    container_name: hireflow-auth-service
+    ports:
+      - '4001:4001'
+    environment:
+      - PORT=4001
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+      - JWT_SECRET=${JWT_SECRET:-hireflow-dev-secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/user-service
+    container_name: hireflow-user-service
+    ports:
+      - '4002:4002'
+    environment:
+      - PORT=4002
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  interview-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/interview-service
+    container_name: hireflow-interview-service
+    ports:
+      - '4003:4003'
+    environment:
+      - PORT=4003
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  code-execution-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/code-execution-service
+    container_name: hireflow-code-execution-service
+    ports:
+      - '4004:4004'
+    environment:
+      - PORT=4004
+      - NODE_ENV=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/notification-service
+    container_name: hireflow-notification-service
+    ports:
+      - '4005:4005'
+    environment:
+      - PORT=4005
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  recording-service:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.node-monorepo
+      args:
+        SERVICE_PATH: services/recording-service
+    container_name: hireflow-recording-service
+    ports:
+      - '4006:4006'
+    environment:
+      - PORT=4006
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://hireflow:hireflow@postgres:5432/hireflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  # ==================== AI/ML SERVICES ====================
+  ats-scoring:
+    build:
+      context: ./ai-ml/ats-scoring
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-ats-scoring
+    ports:
+      - '8101:8101'
+    environment:
+      - PORT=8101
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  mock-interview:
+    build:
+      context: ./ai-ml/mock-interview
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-mock-interview
+    ports:
+      - '8110:8110'
+    environment:
+      - PORT=8110
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  job-recommender:
+    build:
+      context: ./ai-ml/job-recommender
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-job-recommender
+    ports:
+      - '8120:8120'
+    environment:
+      - PORT=8120
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  rag-engine:
+    build:
+      context: ./ai-ml/rag-engine
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-rag-engine
+    ports:
+      - '8130:8130'
+    environment:
+      - PORT=8130
+      - VECTOR_DB_QUERY_URL=http://vector-db-hub:8140/v1/query
+    depends_on:
+      - vector-db-hub
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  vector-db-hub:
+    build:
+      context: ./ai-ml/vector-db-hub
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-vector-db
+    ports:
+      - '8140:8140'
+    environment:
+      - PORT=8140
+      - VECTOR_STORE_PATH=/data/vector_store.json
+    volumes:
+      - vector_store:/data
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  hireflow-ai-orchestrator:
+    build:
+      context: ./ai-ml/hireflow-ai-orchestrator
+      dockerfile: ../../infra/docker/Dockerfile.python
+    container_name: hireflow-ai-orchestrator
+    ports:
+      - '8200:8200'
+    environment:
+      - PORT=8200
+    depends_on:
+      - ats-scoring
+      - mock-interview
+      - job-recommender
+      - rag-engine
+      - vector-db-hub
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  # ==================== DATA STORES ====================
+  postgres:
+    image: postgres:16-alpine
+    container_name: hireflow-postgres
+    environment:
+      POSTGRES_USER: hireflow
+      POSTGRES_PASSWORD: hireflow
+      POSTGRES_DB: hireflow
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hireflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: hireflow-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - hireflow-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  vector_store:
+    driver: local
+
+networks:
+  hireflow-network:
+    driver: bridge
