@@ -11,8 +11,11 @@
 [![Node Version](https://img.shields.io/badge/Node-v20.x-green.svg)](https://nodejs.org/)
 [![Python Version](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Java Version](https://img.shields.io/badge/Java-17-red.svg)](https://openjdk.org/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://hire-flow-microservices-project-fro.vercel.app/)
 
 **An enterprise-grade, high-throughput recruitment orchestration platform powered by Multi-Agent Workflows, Graph-RAG vector reasoning, event-distributed microservices, and Kubernetes-native architecture.**
+
+**🌐 Live Production Link:** [https://hire-flow-microservices-project-fro.vercel.app/](https://hire-flow-microservices-project-fro.vercel.app/)
 
 [Architecture](#system-architecture) • [System Diagrams Index](#system-diagrams-index) • [Agent Workflows](#agentic-ai-sourcing-workflows) • [Tech Stack Matrix](#enterprise-tech-stack-matrix) • [Directory Topology & Features](#directory-topology--implemented-features) • [Zero-Trust Security](#zero-trust-security-fabric) • [Developer Local Quickstart](#developer-local-quickstart)
 
