@@ -2,7 +2,7 @@
   "name": "hireflow",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://hire-flow-microservices-project-fro.vercel.app/",
+  "homepage": "https://hire-flow-microservices-project-fro.vercel.app",
   "workspaces": [
     "apps/*",
     "services/*",

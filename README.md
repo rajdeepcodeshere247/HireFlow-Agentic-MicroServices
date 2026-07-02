@@ -5,17 +5,17 @@
 <img src="./apps/frontend/public/logo.png" width="160" alt="HireFlow Logo" style="border-radius: 24px; margin-bottom: 20px; box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);" />
 
 [![Build Status](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/build.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/build.yml)
-[![Code Quality](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/quality.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/quality.yml)
+[![Code Quality](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/lint.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/lint.yml)
 [![Docker Build](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/docker.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/docker.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node Version](https://img.shields.io/badge/Node-v20.x-green.svg)](https://nodejs.org/)
 [![Python Version](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Java Version](https://img.shields.io/badge/Java-17-red.svg)](https://openjdk.org/)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://hire-flow-microservices-project-fro.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://hire-flow-microservices-project-fro.vercel.app)
 
 **An enterprise-grade, high-throughput recruitment orchestration platform powered by Multi-Agent Workflows, Graph-RAG vector reasoning, event-distributed microservices, and Kubernetes-native architecture.**
 
-**🌐 Live Production Link:** [https://hire-flow-microservices-project-fro.vercel.app/](https://hire-flow-microservices-project-fro.vercel.app/)
+**🌐 Live Production Link:** [https://hire-flow-microservices-project-fro.vercel.app](https://hire-flow-microservices-project-fro.vercel.app)
 
 [Architecture](#system-architecture) • [System Diagrams Index](#system-diagrams-index) • [Agent Workflows](#agentic-ai-sourcing-workflows) • [Tech Stack Matrix](#enterprise-tech-stack-matrix) • [Directory Topology & Features](#directory-topology--implemented-features) • [Zero-Trust Security](#zero-trust-security-fabric) • [Developer Local Quickstart](#developer-local-quickstart)
 
