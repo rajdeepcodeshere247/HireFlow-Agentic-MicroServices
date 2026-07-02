@@ -22,13 +22,63 @@
 
 ## Platform Overview
 
-HireFlow is an ultra-scalable talent acquisition and evaluation engine designed to handle thousands of candidate applications, mock interview loops, and live coding executions simultaneously. By leveraging a distributed microservice mesh and stateful AI agent loops, the platform automates cognitive resume evaluations, maps candidate backgrounds using knowledge graphs, conducts audio-pacing sentiment analytics, and safely executes code submissions in isolated sandbox clusters.
+HireFlow is designed as a premium, dual-sided platform, serving both job seekers (candidates) and hiring managers (recruiters) with cutting-edge AI tools. Built as an ultra-scalable talent acquisition and evaluation engine, HireFlow handles thousands of candidate applications, mock interview loops, and live coding executions simultaneously. By leveraging a distributed microservice mesh and stateful AI agent loops powered by Google Gemini, the platform automates cognitive resume evaluations, maps candidate backgrounds using knowledge graphs, conducts audio-pacing sentiment analytics, and safely executes code submissions in isolated sandbox clusters.
 
 ### Platform Dashboard Interface Preview
 ![HireFlow Platform Dashboard](./assets/images/dashboard.png)
 
 ### Real-Time Live Sandbox Code Execution
 ![Coding Sandbox Execution](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG5kb3lxZHJpY2U5NnFnd3o1NHQ2aTVlemx6aGVqenJjNGdseGgxciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bGgsc5mWoryfgKBx1u/giphy.gif)
+
+---
+
+## Core Features & Google Gemini Cognitive Integrations
+
+HireFlow integrates Google Gemini and other advanced LLMs throughout the core platform logic to deliver recruitment intelligence:
+
+### 1. Premium AI Mock Interview System (Candidate Tool)
+*   **Google Gemini Dynamic Question Generator**: Automatically generates technical, behavioral, or system design challenges. The pipeline uses **Google Gemini 1.5 Pro** and **Gemini 1.5 Flash** to adapt questions in real-time based on the candidate's target role (e.g. Frontend, DevOps, AI Engineer) and seniority.
+*   **Real-time Voice Transcription (ASR)**: Uses **Google Cloud Speech-to-Text API** (powered by Gemini Multimodal audio processing models) to transcribe spoken answers into formatted markdown text with ultra-low latency.
+*   **"HireFlow Interviewer Insights"**: A collaborative evaluation model powered by **Google Gemini 1.5 Pro** and **Meta Llama 3.1 70B** (via Google Vertex AI). It rates responses out of 10, analyzes logic, communications, and pacing, and returns detailed strengths, weaknesses, and a suggested "Ideal Answer".
+*   **Revision Notes PDF Export**: Candidates can compile and export their dynamic questions, transcripts, scores, and AI recommendations into a beautifully formatted PDF document.
+
+### 2. Conversational AI Resume Builder (Candidate Tool)
+*   **Chat-to-Resume Engine**: Candidates construct professional resumes via an interactive conversational interface powered by **Google Gemini 1.5 Flash**.
+*   **ATS Optimization & Validation**: The **Gemini ATS Reviewer** processes input text, refactors experience entries to use industry-standard action verbs, and injects critical skill keywords targeting an 85%+ score on modern Applicant Tracking Systems.
+*   **Real-Time State Compilation**: The conversational state updates a live JSON schema in real-time, instantly rendering a professional, downloadable resume on the front-end dashboard.
+*   **Contextual Guardrails**: The agent includes custom system prompts ensuring it ignores off-topic chat queries, focusing strictly on valid resume data extraction.
+
+### 3. Recruiter Dashboard & ATS (Recruiter Tools)
+*   **Candidate Pipeline Tracking**: A central control board (`/candidates`) helping recruiters monitor applicants, view their parsed resume JSON profiles, and trace their mock interview grades.
+*   **Recruitment Postings Management**: Tools to launch target jobs (`/jobs`) and a careers application portal (`/careers`) for candidate intakes.
+*   **AI Analytics Studio**: Analytical dashboard monitor panels to evaluate hiring pipeline health and manage API rotations.
+
+### 4. Premium Modern Aesthetics & Infrastructure
+*   **Glassmorphism User Experience**: Features a sleek, modern visual design system implementing dark gradients, responsive hover states, micro-animations (Framer Motion), and outfit-styled typography.
+*   **Gemini Resilience Engine**: A built-in multi-key rotation and failure recovery subsystem. If a primary Google Gemini API key encounters rate limits, the system instantly switches to backup Google Cloud Vertex AI access lines, maintaining zero downtime.
+*   **Secure Authentication**: Fully integrated `NextAuth.js` verifying logins, signups, and user session tokens.
+
+---
+
+## Step-by-Step User Experience Flows
+
+### Flow A: The Candidate Journey
+1. **Onboarding**: The candidate signs up (`/signup`), completes onboarding (`/onboarding`), and declares their target skills and engineering tracks.
+2. **Resume Building**: The candidate opens the **Resume Builder** (`/resume-builder`) and chats with the Gemini assistant (e.g. *"I built React services at Google for 2 years"*). The AI automatically formats and compiles the resume details.
+3. **Interview Preparation**: The candidate starts a practice session (`/mock-interview`).
+    * The Gemini model generates target questions.
+    * The candidate clicks "Record" and speaks their answer.
+    * Gemini Multimodal/STT APIs transcribe the audio, and the evaluation engine (Gemini & Llama 3.1) grades it with detailed "Interviewer Insights".
+    * The candidate downloads their compiled PDF revision notes.
+4. **Job Application**: Prepped with their optimized resume and grades, the candidate browses open roles at the Careers board (`/careers`) and submits their application.
+
+### Flow B: The Recruiter Journey
+1. **Job Posting**: The recruiter logs into the dashboard (`/dashboard`) and posts a new engineering role using the job posting forms.
+2. **Reviewing Applications**: The recruiter opens the **Candidates** list (`/candidates`) to inspect ATS scores and credentials submitted by applicants.
+3. **Live Interviewing**: The recruiter schedules and runs technical coding assessments in the live **Interview Room** (`/interviews` - utilizing WebRTC/Jitsi integration).
+4. **Hiring Verdict**: Recruiter updates status fields across the ATS pipelines to extend offers.
+
+*(Note: The future roadmap includes the **Agentic AI Orchestrator**, which will automatically pre-evaluate incoming resumes and draft customized candidate follow-up emails!)*
 
 ---
 
