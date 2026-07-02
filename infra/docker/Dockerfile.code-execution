@@ -1,0 +1,15 @@
+FROM node:20-alpine
+
+# Install Python, G++, OpenJDK (Java), and bash for multi-language compiling and running
+RUN apk add --no-cache python3 g++ openjdk17-jre openjdk17 bash
+
+WORKDIR /workspace
+
+COPY . .
+
+RUN npm install
+RUN npx prisma generate --schema database/postgres/schema.prisma
+
+WORKDIR /workspace/services/code-execution-service
+
+CMD ["npm", "run", "dev"]

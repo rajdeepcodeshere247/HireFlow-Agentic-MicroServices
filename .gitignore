@@ -43,3 +43,7 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# Agent configurations & custom rules
+.agents/
+CONTEXT.md

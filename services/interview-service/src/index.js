@@ -5,6 +5,7 @@ const {
   startService,
   createError,
 } = require('../../shared/platform');
+const { publishToJetStream } = require('../../shared/event-streaming/nats/jetstream');
 
 const app = createServiceApp('interview-service');
 
@@ -66,23 +67,14 @@ app.post('/interviews', asyncHandler(async (req, res) => {
     },
   });
 
-  await prisma.notification.createMany({
-    data: [
-      {
-        userId: candidateId,
-        type: 'INTERVIEW_SCHEDULED',
-        title: 'Interview scheduled',
-        message: `${title} is scheduled for ${new Date(scheduledAt).toLocaleString()}.`,
-        metadata: { interviewId: interview.id, roomId: interview.roomId },
-      },
-      {
-        userId: interviewerId,
-        type: 'INTERVIEW_ASSIGNED',
-        title: 'Interview assigned',
-        message: `You have been assigned to ${title}.`,
-        metadata: { interviewId: interview.id, roomId: interview.roomId },
-      },
-    ],
+  // Emit event to NATS JetStream
+  await publishToJetStream('hireflow.interview.scheduled', {
+    interviewId: interview.id,
+    title,
+    scheduledAt,
+    candidateId,
+    interviewerId,
+    roomId: interview.roomId,
   });
 
   res.status(201).json({ interview });
@@ -135,14 +127,14 @@ app.post('/interviews/:id/feedback', asyncHandler(async (req, res) => {
     data: { status: 'COMPLETED' },
   });
 
-  await prisma.notification.create({
-    data: {
-      userId: interview.candidateId,
-      type: 'INTERVIEW_FEEDBACK',
-      title: 'Interview feedback posted',
-      message: `Feedback is available for ${interview.title}.`,
-      metadata: { interviewId: interview.id, verdict },
-    },
+  // Emit event to NATS JetStream
+  await publishToJetStream('hireflow.interview.feedback_posted', {
+    interviewId: interview.id,
+    title: interview.title,
+    candidateId: interview.candidateId,
+    verdict,
+    rating,
+    comments,
   });
 
   res.json({ feedback });

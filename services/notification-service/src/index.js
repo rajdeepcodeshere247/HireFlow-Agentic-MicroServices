@@ -5,6 +5,7 @@ const {
   startService,
   createError,
 } = require('../../shared/platform');
+const { subscribeToSubject } = require('../../shared/event-streaming/nats/jetstream');
 
 const app = createServiceApp('notification-service');
 
@@ -52,3 +53,49 @@ app.patch('/notifications/:id/read', asyncHandler(async (req, res) => {
 }));
 
 startService(app, 4005, 'notification-service');
+
+// Subscribe to NATS events
+subscribeToSubject('hireflow.interview.scheduled', async (data) => {
+  console.log(`[Notification Service] Received interview.scheduled event for candidate ${data.candidateId}`);
+  try {
+    await prisma.notification.createMany({
+      data: [
+        {
+          userId: data.candidateId,
+          type: 'INTERVIEW_SCHEDULED',
+          title: 'Interview scheduled',
+          message: `${data.title} is scheduled for ${new Date(data.scheduledAt).toLocaleString()}.`,
+          metadata: { interviewId: data.interviewId, roomId: data.roomId },
+        },
+        {
+          userId: data.interviewerId,
+          type: 'INTERVIEW_ASSIGNED',
+          title: 'Interview assigned',
+          message: `You have been assigned to ${data.title}.`,
+          metadata: { interviewId: data.interviewId, roomId: data.roomId },
+        },
+      ],
+    });
+    console.log(`[Notification Service] Created schedule notifications for interview ${data.interviewId}`);
+  } catch (err) {
+    console.error('[Notification Service] Error creating schedule notifications:', err.message);
+  }
+});
+
+subscribeToSubject('hireflow.interview.feedback_posted', async (data) => {
+  console.log(`[Notification Service] Received interview.feedback_posted event for candidate ${data.candidateId}`);
+  try {
+    await prisma.notification.create({
+      data: {
+        userId: data.candidateId,
+        type: 'INTERVIEW_FEEDBACK',
+        title: 'Interview feedback posted',
+        message: `Feedback is available for ${data.title}.`,
+        metadata: { interviewId: data.interviewId, verdict: data.verdict },
+      },
+    });
+    console.log(`[Notification Service] Created feedback notification for candidate ${data.candidateId}`);
+  } catch (err) {
+    console.error('[Notification Service] Error creating feedback notification:', err.message);
+  }
+});

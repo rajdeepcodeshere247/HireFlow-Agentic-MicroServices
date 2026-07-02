@@ -208,9 +208,7 @@ services:
   code-execution-service:
     build:
       context: .
-      dockerfile: infra/docker/Dockerfile.node-monorepo
-      args:
-        SERVICE_PATH: services/code-execution-service
+      dockerfile: infra/docker/Dockerfile.code-execution
     container_name: hireflow-code-execution-service
     ports:
       - '4004:4004'
@@ -410,6 +408,21 @@ services:
       - hireflow-network
     restart: unless-stopped
     command: redis-server --appendonly yes
+
+  nats:
+    image: nats:alpine
+    container_name: hireflow-nats
+    ports:
+      - '4222:4222'
+      - '8222:8222'
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "4222"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hireflow-network
+    restart: unless-stopped
 
 volumes:
   postgres_data:
