@@ -1,0 +1,19 @@
+{
+  "id": "c138fd9f-4318-472e-8cb3-b184f4e24d2e",
+  "name": "HireFlow Dev Environment",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "jwtToken",
+      "value": "your-jwt-token-here",
+      "type": "secret",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

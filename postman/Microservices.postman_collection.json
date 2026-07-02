@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "893c52e8-d1f2-491e-8fd9-bf6d0b5349db",
+    "name": "HireFlow Microservices API",
+    "description": "API endpoints collection mapping all HireFlow monorepo microservice actions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth Service",
+      "item": [
+        {
+          "name": "Candidate Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@hireflow.dev\",\n  \"password\": \"securepassword123\",\n  \"role\": \"CANDIDATE\",\n  \"targetRole\": \"Frontend Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@hireflow.dev\",\n  \"password\": \"securepassword123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Service",
+      "item": [
+        {
+          "name": "Get Candidates list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/candidates?search=Jane",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "candidates"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Jane"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Code Execution Service",
+      "item": [
+        {
+          "name": "Execute Code in Sandbox",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"javascript\",\n  \"source\": \"console.log('Sanboxed code output from Postman!');\",\n  \"stdin\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/code-execution/execute",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "code-execution",
+                "execute"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AI Pipeline Services",
+      "item": [
+        {
+          "name": "ATS Resume Score",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resumeText\": \"Jane Doe is a Software Engineer experienced in React, Node, SQL...\",\n  \"targetRole\": \"Frontend Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ats/score",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ats",
+                "score"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

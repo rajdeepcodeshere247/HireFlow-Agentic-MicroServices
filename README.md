@@ -4,15 +4,17 @@
 
 <img src="./apps/frontend/public/logo.png" width="160" alt="HireFlow Logo" style="border-radius: 24px; margin-bottom: 20px; box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);" />
 
-![Infrastructure](https://img.shields.io/badge/Infrastructure-AWS%20%7C%20Kubernetes-orange?style=for-the-badge&logo=amazon-aws)
-![Service Mesh](https://img.shields.io/badge/Service%20Mesh-Istio%20%7C%20Envoy-blue?style=for-the-badge&logo=istio)
-![AI Frameworks](https://img.shields.io/badge/Agentic%20AI-CrewAI%20%7C%20LangGraph-indigo?style=for-the-badge)
-![Security](https://img.shields.io/badge/Security-Zero%20Trust%20%7C%20Vault-red?style=for-the-badge&logo=hashicorp)
-![Status](https://img.shields.io/badge/Engine%20Status-Operational-green?style=for-the-badge)
+[![Build Status](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/build.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/build.yml)
+[![Code Quality](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/quality.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/quality.yml)
+[![Docker Build](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/docker.yml/badge.svg)](https://github.com/rajdeepcodeshere247/HireFlow-Agentic-MicroServices/actions/workflows/docker.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node Version](https://img.shields.io/badge/Node-v20.x-green.svg)](https://nodejs.org/)
+[![Python Version](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![Java Version](https://img.shields.io/badge/Java-17-red.svg)](https://openjdk.org/)
 
 **An enterprise-grade, high-throughput recruitment orchestration platform powered by Multi-Agent Workflows, Graph-RAG vector reasoning, event-distributed microservices, and Kubernetes-native architecture.**
 
-[Architecture](#system-architecture) • [Agent Workflows](#agentic-ai-sourcing-workflows) • [Tech Stack Matrix](#enterprise-tech-stack-matrix) • [Directory Topology & Features](#directory-topology--implemented-features) • [Zero-Trust Security](#zero-trust-security-fabric) • [Deployment Requirements](#enterprise-deployment-requirements)
+[Architecture](#system-architecture) • [System Diagrams Index](#system-diagrams-index) • [Agent Workflows](#agentic-ai-sourcing-workflows) • [Tech Stack Matrix](#enterprise-tech-stack-matrix) • [Directory Topology & Features](#directory-topology--implemented-features) • [Zero-Trust Security](#zero-trust-security-fabric) • [Developer Local Quickstart](#developer-local-quickstart)
 
 </div>
 
@@ -119,6 +121,28 @@ graph TD
 
 ---
 
+## System Diagrams Index
+
+We maintain a comprehensive suite of architectural and sequence blueprints inside [docs/architecture/](./docs/architecture/):
+
+1. **[System Overview](./docs/architecture/system_overview.md)**: Platform overall layered blueprint.
+2. **[High-Level Architecture](./docs/architecture/high_level.md)**: Main component tech stack sequences.
+3. **[Microservice Interactions](./docs/architecture/microservices.md)**: Synch HTTP vs. Async NATS networks.
+4. **[Request Flow Paths](./docs/architecture/request_flow.md)**: Candidates' resume-to-score pipeline mapping.
+5. **[Polyglot Database models](./docs/architecture/databases.md)**: Explains storage options (Postgres, Redis, Cassandra, Neo4j, Elasticsearch).
+6. **[Event-Driven Stream](./docs/architecture/event_driven.md)**: NATS JetStream pub-sub route topologies.
+7. **[Agent AI Engine](./docs/architecture/ai_pipeline.md)**: CrewAI state matching loops and LangGraph routers.
+8. **[Kubernetes Deployment](./docs/architecture/deployment.md)**: Istio ingress meshes and cluster topologies.
+9. **[Security Zerotrust model](./docs/architecture/security.md)**: Vault configurations and mTLS encryption gates.
+10. **[CI/CD Workflow pipelines](./docs/architecture/ci_cd.md)**: GitHub Actions stages from compile to push.
+11. **[Monitoring metrics](./docs/architecture/monitoring.md)**: Prometheus scraping setups and Grafana charts.
+12. **[Core Sequence diagrams](./docs/architecture/sequence_diagrams.md)**: Authentication, scheduling, and sandbox executions over time.
+13. **[Database ER mappings](./docs/architecture/erd.md)**: Schema relationships mapping.
+14. **[Internal components map](./docs/architecture/component_diagrams.md)**: Controller-to-Prisma code layers inside services.
+15. **[Folder topology layout](./docs/architecture/folder_structure.md)**: Directory locations inside the monorepo workspace.
+
+---
+
 ## Agentic AI Sourcing Workflows
 
 Automated candidate intake and evaluation loops follow a stateful directed acyclic graph (DAG) compilation mapping resume extraction to dynamic technical question generators.
@@ -177,78 +201,78 @@ This project is structured as an enterprise microservice monorepo. Here is the i
 
 ### apps/
 Contains the front-facing client interfaces and gateway proxies:
-*   **[apps/frontend/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/)**: Next.js client application implementing candidate and admin dashboards.
+*   **[apps/frontend/](./apps/frontend/)**: Next.js client application implementing candidate and admin dashboards.
     *   *Features Implemented*:
-        *   **[wasm/src/lib.rs](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/wasm/src/lib.rs)**: Rust-based resume parser compiled to WebAssembly for client-side text processing.
-        *   **[microfrontends/federation.config.js](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/microfrontends/federation.config.js)**: Webpack Module Federation configuration decoupling the interview dashboards.
-        *   **[store/recoil/atoms.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/store/recoil/atoms.ts)**: Recoil atom store managing the real-time active candidate list states.
-        *   **[store/zustand/useStore.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/store/zustand/useStore.ts)**: Zustand state engine maintaining the active interview room video/audio states.
-        *   **[components/ThreeCanvas.tsx](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/frontend/components/ThreeCanvas.tsx)**: Three.js/WebGL canvas visualizing candidate analytical node metrics in 3D wireframes.
-*   **[apps/gateway/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/apps/gateway/)**: Express.js API gateway proxy routing requests to target microservices with security headers.
+        *   **[wasm/src/lib.rs](./apps/frontend/wasm/src/lib.rs)**: Rust-based resume parser compiled to WebAssembly for client-side text processing.
+        *   **[microfrontends/federation.config.js](./apps/frontend/microfrontends/federation.config.js)**: Webpack Module Federation configuration decoupling the interview dashboards.
+        *   **[store/recoil/atoms.ts](./apps/frontend/store/recoil/atoms.ts)**: Recoil atom store managing the real-time active candidate list states.
+        *   **[store/zustand/useStore.ts](./apps/frontend/store/zustand/useStore.ts)**: Zustand state engine maintaining the active interview room video/audio states.
+        *   **[components/ThreeCanvas.tsx](./apps/frontend/components/ThreeCanvas.tsx)**: Three.js/WebGL canvas visualizing candidate analytical node metrics in 3D wireframes.
+*   **[apps/gateway/](./apps/gateway/)**: Express.js API gateway proxy routing requests to target microservices with security headers.
 
 ### services/
 Contains backend business services and communication clients:
-*   **[services/auth-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/auth-service/)**: Port 4001. Handles JWT authentication and role-based access validation.
-*   **[services/user-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/user-service/)**: Port 4002. Manages recruiter, admin, and applicant metadata.
-*   **[services/interview-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/interview-service/)**: Port 4003. Orchestrates mock interview sessions, scheduling loops, and reviews.
-*   **[services/code-execution-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/code-execution-service/)**: Port 4004. Safely executes candidate code submissions in isolated Docker environments.
-*   **[services/notification-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/notification-service/)**: Port 4005. Triggers email/sockets notifications for interview updates.
-*   **[services/recording-service/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/recording-service/)**: Port 4006. Stores interview audio/video transcripts metadata inside S3.
-*   **[services/shared/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/)**: Shared logic modules utilized across microservices:
+*   **[services/auth-service/](./services/auth-service/)**: Port 4001. Handles JWT authentication and role-based access validation.
+*   **[services/user-service/](./services/user-service/)**: Port 4002. Manages recruiter, admin, and applicant metadata.
+*   **[services/interview-service/](./services/interview-service/)**: Port 4003. Orchestrates mock interview sessions, scheduling loops, and reviews.
+*   **[services/code-execution-service/](./services/code-execution-service/)**: Port 4004. Safely executes candidate code submissions in isolated Docker environments.
+*   **[services/notification-service/](./services/notification-service/)**: Port 4005. Triggers email/sockets notifications for interview updates.
+*   **[services/recording-service/](./services/recording-service/)**: Port 4006. Stores interview audio/video transcripts metadata inside S3.
+*   **[services/shared/](./services/shared/)**: Shared logic modules utilized across microservices:
     *   *Features Implemented*:
-        *   **[grpc/protos/interview.proto](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/grpc/protos/interview.proto)**: Protobuf declarations supporting low-latency streaming of interview audio chunks.
-        *   **[event-streaming/kafka/](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/event-streaming/kafka/)**: Kafka producer/consumer clients handling real-time ATS candidate updates.
-        *   **[event-streaming/nats/jetstream.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/event-streaming/nats/jetstream.ts)**: low-latency NATS JetStream publisher routing client events.
-        *   **[event-streaming/rabbitmq/client.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/event-streaming/rabbitmq/client.ts)**: RabbitMQ client declaring topic exchanges and publishing events.
-        *   **[architecture/cqrs/command-bus.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/architecture/cqrs/command-bus.ts)**: Decoupled Command Bus routing domain commands to command handlers.
-        *   **[architecture/event-sourcing/event-store.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/architecture/event-sourcing/event-store.ts)**: Event storage engine with aggregate version checks.
-        *   **[architecture/hexagonal/ports.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/architecture/hexagonal/ports.ts)**: Primary (Use Cases) and Secondary (Repositories/AI adapters) Ports definitions.
-        *   **[architecture/ddd/aggregate-root.ts](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/services/shared/architecture/ddd/aggregate-root.ts)**: Domain Driven Design base aggregate tracking uncommitted events.
+        *   **[grpc/protos/interview.proto](./services/shared/grpc/protos/interview.proto)**: Protobuf declarations supporting low-latency streaming of interview audio chunks.
+        *   **[event-streaming/kafka/](./services/shared/event-streaming/kafka/)**: Kafka producer/consumer clients handling real-time ATS candidate updates.
+        *   **[event-streaming/nats/jetstream.ts](./services/shared/event-streaming/nats/jetstream.ts)**: low-latency NATS JetStream publisher routing client events.
+        *   **[event-streaming/rabbitmq/client.ts](./services/shared/event-streaming/rabbitmq/client.ts)**: RabbitMQ client declaring topic exchanges and publishing events.
+        *   **[architecture/cqrs/command-bus.ts](./services/shared/architecture/cqrs/command-bus.ts)**: Decoupled Command Bus routing domain commands to command handlers.
+        *   **[architecture/event-sourcing/event-store.ts](./services/shared/architecture/event-sourcing/event-store.ts)**: Event storage engine with aggregate version checks.
+        *   **[architecture/hexagonal/ports.ts](./services/shared/architecture/hexagonal/ports.ts)**: Primary (Use Cases) and Secondary (Repositories/AI adapters) Ports definitions.
+        *   **[architecture/ddd/aggregate-root.ts](./services/shared/architecture/ddd/aggregate-root.ts)**: Domain Driven Design base aggregate tracking uncommitted events.
 
 ### database/
 Configured schema formats and connectors for primary and analytical databases:
 *   *Features Implemented*:
-    *   **[database/cassandra/cassandra.cql](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/cassandra/cassandra.cql)**: CQL schema mapping speech analysis, sentiment scores, and pacing telemetry.
-    *   **[database/neo4j/cypher-queries.txt](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/neo4j/cypher-queries.txt)**: Cypher queries extracting interviewer experience overlaps and missing skill gaps.
-    *   **[database/influxdb/telegraf.conf](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/influxdb/telegraf.conf)**: Telegraf metrics collector agent configuration for cluster monitoring.
-    *   **[database/elasticsearch/mappings.json](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/elasticsearch/mappings.json)**: Elasticsearch index mappings declaring tokenizers for resume searches.
-    *   **[database/vector/pinecone/client.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/vector/pinecone/client.py)**: Python client initializing and upserting embedding vectors to Pinecone indexes.
-    *   **[database/vector/chromadb/store.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/vector/chromadb/store.py)**: Chroma client mapping local persistent vector databases.
-    *   **[database/vector/weaviate/schema.json](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/database/vector/weaviate/schema.json)**: Weaviate vector classes mapping cosine distance indexes.
+    *   **[database/cassandra/cassandra.cql](./database/cassandra/cassandra.cql)**: CQL schema mapping speech analysis, sentiment scores, and pacing telemetry.
+    *   **[database/neo4j/cypher-queries.txt](./database/neo4j/cypher-queries.txt)**: Cypher queries extracting interviewer experience overlaps and missing skill gaps.
+    *   **[database/influxdb/telegraf.conf](./database/influxdb/telegraf.conf)**: Telegraf metrics collector agent configuration for cluster monitoring.
+    *   **[database/elasticsearch/mappings.json](./database/elasticsearch/mappings.json)**: Elasticsearch index mappings declaring tokenizers for resume searches.
+    *   **[database/vector/pinecone/client.py](./database/vector/pinecone/client.py)**: Python client initializing and upserting embedding vectors to Pinecone indexes.
+    *   **[database/vector/chromadb/store.py](./database/vector/chromadb/store.py)**: Chroma client mapping local persistent vector databases.
+    *   **[database/vector/weaviate/schema.json](./database/vector/weaviate/schema.json)**: Weaviate vector classes mapping cosine distance indexes.
 
 ### infra/
 Deployment blueprints and DevOps pipeline configurations:
 *   *Features Implemented*:
-    *   **[infra/terraform/main.tf](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/infra/terraform/main.tf)**: Provisions AWS VPC network nodes, private subnets, EKS Kubernetes clusters, and RDS PostgreSQL databases.
-    *   **[infra/argocd/application.yaml](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/infra/argocd/application.yaml)**: Declarative ArgoCD GitOps sync application tracking changes in main cluster.
-    *   **[infra/prometheus-grafana/prometheus.yml](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/infra/prometheus-grafana/prometheus.yml)**: Scraping settings gathering core microservice telemetry.
-    *   **[infra/service-mesh/istio-virtualservice.yaml](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/infra/service-mesh/istio-virtualservice.yaml)**: Enforces service routing rules and traffic weight assignments within the service mesh.
+    *   **[infra/terraform/main.tf](./infra/terraform/main.tf)**: Provisions AWS VPC network nodes, private subnets, EKS Kubernetes clusters, and RDS PostgreSQL databases.
+    *   **[infra/argocd/application.yaml](./infra/argocd/application.yaml)**: Declarative ArgoCD GitOps sync application tracking changes in main cluster.
+    *   **[infra/prometheus-grafana/prometheus.yml](./infra/prometheus-grafana/prometheus.yml)**: Scraping settings gathering core microservice telemetry.
+    *   **[infra/service-mesh/istio-virtualservice.yaml](./infra/service-mesh/istio-virtualservice.yaml)**: Enforces service routing rules and traffic weight assignments within the service mesh.
 
 ### ai-ml/
 Algorithms and workflows supporting AI candidate scoring and evaluations:
 *   *Features Implemented*:
-    *   **[ai-ml/fine-tuning/lora_adapter.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/fine-tuning/lora_adapter.py)**: PEFT/LoRA adapter setup mapping model weight adapters for causal LMs.
-    *   **[ai-ml/fine-tuning/quantize.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/fine-tuning/quantize.py)**: Loads quantized causal LLMs in 4-bit precision (NF4 double quantization).
-    *   **[ai-ml/explainable-ai/shap_interpreter.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/explainable-ai/shap_interpreter.py)**: SHAP value explainer auditing models to prevent evaluation bias.
-    *   **[ai-ml/agentic-ai/crew_agents.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/agentic-ai/crew_agents.py)**: CrewAI recruiter agents (ATS scan agent, Interview designer agent) coordinating task loops.
-    *   **[ai-ml/agentic-ai/langgraph_workflow.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/agentic-ai/langgraph_workflow.py)**: Stateful LangGraph state routing graph coordinating evaluations.
-    *   **[ai-ml/graph-rag/knowledge_graph.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/graph-rag/knowledge_graph.py)**: LlamaIndex KnowledgeGraphIndex constructor parsing unstructured resume files.
-    *   **[ai-ml/mcp/mcp_server.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/ai-ml/mcp/mcp_server.py)**: Model Context Protocol server exposing custom metrics database tools to LLMs.
+    *   **[ai-ml/fine-tuning/lora_adapter.py](./ai-ml/fine-tuning/lora_adapter.py)**: PEFT/LoRA adapter setup mapping model weight adapters for causal LMs.
+    *   **[ai-ml/fine-tuning/quantize.py](./ai-ml/fine-tuning/quantize.py)**: Loads quantized causal LLMs in 4-bit precision (NF4 double quantization).
+    *   **[ai-ml/explainable-ai/shap_interpreter.py](./ai-ml/explainable-ai/shap_interpreter.py)**: SHAP value explainer auditing models to prevent evaluation bias.
+    *   **[ai-ml/agentic-ai/crew_agents.py](./ai-ml/agentic-ai/crew_agents.py)**: CrewAI recruiter agents (ATS scan agent, Interview designer agent) coordinating task loops.
+    *   **[ai-ml/agentic-ai/langgraph_workflow.py](./ai-ml/agentic-ai/langgraph_workflow.py)**: Stateful LangGraph state routing graph coordinating evaluations.
+    *   **[ai-ml/graph-rag/knowledge_graph.py](./ai-ml/graph-rag/knowledge_graph.py)**: LlamaIndex KnowledgeGraphIndex constructor parsing unstructured resume files.
+    *   **[ai-ml/mcp/mcp_server.py](./ai-ml/mcp/mcp_server.py)**: Model Context Protocol server exposing custom metrics database tools to LLMs.
 
 ### data-engineering/
 High-volume data pipelines parsing candidate metrics to Snowflake tables:
 *   *Features Implemented*:
-    *   **[data-engineering/airflow/dags/etl_dag.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/data-engineering/airflow/dags/etl_dag.py)**: Daily Airflow PythonOperators coordinating staging file extractions.
-    *   **[data-engineering/spark/spark_job.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/data-engineering/spark/spark_job.py)**: PySpark batch job calculating pacing averages and writing to S3 Delta tables.
-    *   **[data-engineering/flink/stream_processor.py](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/data-engineering/flink/stream_processor.py)**: PyFlink stream pipeline consumer processing messages from Kafka brokers.
-    *   **[data-engineering/snowflake/warehouse_schema.sql](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/data-engineering/snowflake/warehouse_schema.sql)**: Snowflake database schema defining dimensions and fact tables.
+    *   **[data-engineering/airflow/dags/etl_dag.py](./data-engineering/airflow/dags/etl_dag.py)**: Daily Airflow PythonOperators coordinating staging file extractions.
+    *   **[data-engineering/spark/spark_job.py](./data-engineering/spark/spark_job.py)**: PySpark batch job calculating pacing averages and writing to S3 Delta tables.
+    *   **[data-engineering/flink/stream_processor.py](./data-engineering/flink/stream_processor.py)**: PyFlink stream pipeline consumer processing messages from Kafka brokers.
+    *   **[data-engineering/snowflake/warehouse_schema.sql](./data-engineering/snowflake/warehouse_schema.sql)**: Snowflake database schema defining dimensions and fact tables.
 
 ### security/
 Zero-Trust architecture audits and threat audit matrices:
 *   *Features Implemented*:
-    *   **[security/vault/config.hcl](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/security/vault/config.hcl)**: HashiCorp Vault server config running on secure ports with TLS certificates enabled.
-    *   **[security/zero-trust/network_policy.yaml](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/security/zero-trust/network_policy.yaml)**: Kubernetes NetworkPolicy restricting PostgreSQL database access to only authorized microservices.
-    *   **[security/threat-modeling/threat_model.md](file:///c:/Users/hp/Downloads/HireFlow-microservices-project-main/security/threat-modeling/threat_model.md)**: Threat modeling audit matrix utilizing the STRIDE framework to document mitigations.
+    *   **[security/vault/config.hcl](./security/vault/config.hcl)**: HashiCorp Vault server config running on secure ports with TLS certificates enabled.
+    *   **[security/zero-trust/network_policy.yaml](./security/zero-trust/network_policy.yaml)**: Kubernetes NetworkPolicy restricting PostgreSQL database access to only authorized microservices.
+    *   **[security/threat-modeling/threat_model.md](./security/threat-modeling/threat_model.md)**: Threat modeling audit matrix utilizing the STRIDE framework to document mitigations.
 
 ---
 
@@ -261,9 +285,52 @@ Security in HireFlow is built around default deny configurations and strict auth
 
 ---
 
-## Enterprise Deployment Requirements
+## Developer Local Quickstart
 
-> [!IMPORTANT]
-> **Cluster Connectivity Requirements**
->
-> This platform is engineered to run in multi-region cluster deployments and relies on private network interfaces, including dedicated AWS EKS VPC endpoints, HashiCorp Vault key stores, corporate identity managers (OIDC), and private AI model registries. Local standalone execution is restricted to validation tests and structural compilation. For complete dynamic execution instructions, please refer to the internal DevOps playbook or request access from the system administration team.
+To run the platform locally on your host environment:
+
+1. **Install workspace dependencies**:
+   ```bash
+   ./scripts/build.sh
+   ```
+2. **Configure environment constants**:
+   Create a `.env` file at the root using `.env.example`.
+3. **Start the microservices stack**:
+   ```bash
+   ./scripts/start.sh
+   ```
+4. **Tear down or reset working containers**:
+   ```bash
+   ./scripts/stop.sh
+   ./scripts/cleanup.sh
+   ```
+
+---
+
+## Monorepo Routing Reference
+
+| Service | Port | Description | Documentation Links |
+| :--- | :--- | :--- | :--- |
+| **API Gateway** | `8080` | External routing entrypoint | [Gateway Docs](./apps/gateway/) |
+| **Auth Service** | `4001` | JWT access keys | [Auth Docs](./services/auth-service/) |
+| **User Service** | `4002` | Candidate profile index | [User Docs](./services/user-service/) |
+| **Interview Service** | `4003` | Scheduling & feedback evaluations | [Interview Docs](./services/interview-service/) |
+| **Code Execution Service** | `4004` | Sandbox runner (JS, Py, C++, Java) | [Execution Docs](./services/code-execution-service/) |
+| **Notification Service** | `4005` | Decoupled NATS event handler | [Notification Docs](./services/notification-service/) |
+
+For details on configuration and Kubernetes setup, read our [Documentation Index](./docs/setup.md).
+
+---
+
+## Future Improvements
+
+* Implement distributed transaction patterns (Saga Pattern) across interview and scheduler boundary contexts.
+* Enhance sandbox container security boundaries using gVisor runtimes.
+* Expand Neo4j graph schemas to evaluate candidates' skill proximity values via advanced network centrality indices.
+
+---
+
+## Author & License
+
+* Developed by the **HireFlow Engineering Team**.
+* Released under the [MIT License](https://opensource.org/licenses/MIT).
