@@ -125,19 +125,19 @@ graph TD
 
 We maintain a comprehensive suite of architectural and sequence blueprints inside [docs/architecture/](./docs/architecture/):
 
-1. **[System Overview](./docs/architecture/system_overview.md)**: Platform overall layered blueprint.
-2. **[High-Level Architecture](./docs/architecture/high_level.md)**: Main component tech stack sequences.
-3. **[Microservice Interactions](./docs/architecture/microservices.md)**: Synch HTTP vs. Async NATS networks.
-4. **[Request Flow Paths](./docs/architecture/request_flow.md)**: Candidates' resume-to-score pipeline mapping.
-5. **[Polyglot Database models](./docs/architecture/databases.md)**: Explains storage options (Postgres, Redis, Cassandra, Neo4j, Elasticsearch).
-6. **[Event-Driven Stream](./docs/architecture/event_driven.md)**: NATS JetStream pub-sub route topologies.
-7. **[Agent AI Engine](./docs/architecture/ai_pipeline.md)**: CrewAI state matching loops and LangGraph routers.
-8. **[Kubernetes Deployment](./docs/architecture/deployment.md)**: Istio ingress meshes and cluster topologies.
-9. **[Security Zerotrust model](./docs/architecture/security.md)**: Vault configurations and mTLS encryption gates.
-10. **[CI/CD Workflow pipelines](./docs/architecture/ci_cd.md)**: GitHub Actions stages from compile to push.
-11. **[Monitoring metrics](./docs/architecture/monitoring.md)**: Prometheus scraping setups and Grafana charts.
+1. **[System Overview](./docs/architecture/01-system-overview.md)**: Platform overall layered blueprint.
+2. **[High-Level Architecture](./docs/architecture/02-high-level.md)**: Main component tech stack sequences.
+3. **[Microservice Interactions](./docs/architecture/03-microservices.md)**: Synch HTTP vs. Async NATS networks.
+4. **[Event-Driven Stream](./docs/architecture/04-event-driven.md)**: NATS JetStream pub-sub route topologies.
+5. **[Agent AI Engine](./docs/architecture/05-ai.md)**: CrewAI state matching loops and LangGraph routers.
+6. **[Security Zerotrust model](./docs/architecture/06-security.md)**: Vault configurations and mTLS encryption gates.
+7. **[Kubernetes Deployment](./docs/architecture/07-deployment.md)**: Istio ingress meshes and cluster topologies.
+8. **[Monitoring metrics](./docs/architecture/08-monitoring.md)**: Prometheus scraping setups and Grafana charts.
+9. **[Request Flow Paths](./docs/architecture/09-request-flow.md)**: Candidates' resume-to-score pipeline mapping.
+10. **[Polyglot Database models](./docs/architecture/databases.md)**: Explains storage options (Postgres, Redis, Cassandra, Neo4j, Elasticsearch).
+11. **[CI/CD Workflow pipelines](./docs/architecture/ci_cd.md)**: GitHub Actions stages from compile to push.
 12. **[Core Sequence diagrams](./docs/architecture/sequence_diagrams.md)**: Authentication, scheduling, and sandbox executions over time.
-13. **[Database ER mappings](./docs/architecture/erd.md)**: Schema relationships mapping.
+13. **[Database ER mappings](./docs/database/erd.md)**: Schema relationships mapping.
 14. **[Internal components map](./docs/architecture/component_diagrams.md)**: Controller-to-Prisma code layers inside services.
 15. **[Folder topology layout](./docs/architecture/folder_structure.md)**: Directory locations inside the monorepo workspace.
 
@@ -318,7 +318,7 @@ To run the platform locally on your host environment:
 | **Code Execution Service** | `4004` | Sandbox runner (JS, Py, C++, Java) | [Execution Docs](./services/code-execution-service/) |
 | **Notification Service** | `4005` | Decoupled NATS event handler | [Notification Docs](./services/notification-service/) |
 
-For details on configuration and Kubernetes setup, read our [Documentation Index](./docs/setup.md).
+For details on configuration and Kubernetes setup, read our [Documentation Index](./docs/setup/guide.md).
 
 ---
 

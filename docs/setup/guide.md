@@ -30,7 +30,7 @@ This script executes:
 
 ## 2. Environment Variables
 
-Create a local `.env` file at the root using [.env.example](./.env.example):
+Create a local `.env` file at the root using [.env.example](../../.env.example):
 ```env
 DATABASE_URL="postgresql://hireflow:hireflow@localhost:5432/hireflow"
 JWT_SECRET="your-development-secret-key"

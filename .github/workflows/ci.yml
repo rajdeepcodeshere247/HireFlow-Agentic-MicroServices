@@ -1,0 +1,34 @@
+name: PR Continuous Integration
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate-pr:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js 20.x
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20.x
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Generate database client bindings
+      run: npm run db:generate
+
+    - name: Code compilation checks
+      run: |
+        npm --workspace @hireflow/auth-service run build --if-present
+        npm --workspace @hireflow/user-service run build --if-present
+        npm --workspace @hireflow/interview-service run build --if-present
+        npm --workspace @hireflow/code-execution-service run build --if-present
+        npm --workspace @hireflow/notification-service run build --if-present
+
+    - name: Execute service unit tests
+      run: npm run test --if-present

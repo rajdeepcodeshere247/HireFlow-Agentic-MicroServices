@@ -1,0 +1,18 @@
+# CODEOWNERS - Automated PR reviewers allocation
+
+# Global fallbacks
+* @hireflow/core-maintainers
+
+# Frontend dashboard
+/apps/frontend/ @hireflow/frontend-maintainers
+
+# API Gateway & Backend Services
+/apps/gateway/ @hireflow/backend-maintainers
+/services/ @hireflow/backend-maintainers
+
+# AI and Machine Learning Algorithms
+/ai-ml/ @hireflow/ai-maintainers
+
+# Cloud Networks & Infrastructure Settings
+/infra/ @hireflow/devops-maintainers
+/.github/workflows/ @hireflow/devops-maintainers
