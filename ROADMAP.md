@@ -19,7 +19,12 @@ This document outlines the milestones, plans, and planned upgrades for the HireF
 
 ---
 
-## Milestone 3: AI Sourcing Optimization (v2.0.0) - Backlog
-* [ ] Scale Neo4j Cypher queries scoring candidate proximity matches.
-* [ ] Perform automatic model evaluations checking biases using SHAP values.
-* [ ] Custom fine-tuned resume classification models deployment.
+## Milestone 3: AI Sourcing, GraphRAG & Agentic Intelligence (v2.0.0) - Completed
+* [x] Scaled Neo4j Cypher query generator scoring candidate proximity matches and hybrid score fusion.
+* [x] Direct Preference Optimization (DPO) pairwise training datasets for recruitment alignment.
+* [x] Semantic caching engine and token cost optimizer with cosine similarity thresholding.
+* [x] OpenTelemetry and Langfuse-compatible trace telemetry with step duration and token metrics.
+* [x] Evaluator-Optimizer multi-agent state graph with human-in-the-loop (HITL) approval gates.
+* [x] Automatic model evaluations checking fairness and biases using SHAP values.
+* [x] Custom fine-tuned resume classification models deployment with LoRA and 4-bit quantization.
+
